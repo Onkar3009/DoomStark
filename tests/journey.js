@@ -17,7 +17,7 @@ async function journey(key){
   const field=await wait('login',()=>document.querySelector('input[type=password]'))
   field.value=key
   await click(/^Sign in$/)
-  await wait('live probe',()=>find('tr',/PulseOps health.*Operational/s))
+  await wait('live probe',()=>find('tr',/Kestrelume health.*Operational/s))
   await click(/^Checkout API$/)
   await click(/^Simulate outage$/)
   await wait('outage',()=>find('span.tag',/^Down$/))

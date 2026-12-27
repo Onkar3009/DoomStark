@@ -30,7 +30,7 @@ public class PortalFixture extends Portal {
         }
         if(!published("Link: </status>; rel=\"status\"\r\nLink: <//outside>; rel=status").equals(List.of("/status")))
             throw new AssertionError("status link");
-        if(published("PulseOps-Monitor: /a,/b,/c,/d,/e").size()!=4)throw new AssertionError("cap");
+        if(published("Kestrelume-Monitor: /a,/b,/c,/d,/e").size()!=4)throw new AssertionError("cap");
         var page=java.net.URI.create("https://owned.example/");
         var html="<html><body><a href='https://owned.example/pricing'>Plan</a><img src='logo.svg'></body></html>";
         var chunks=Integer.toHexString(html.length())+"\r\n"+html+"\r\n0\r\n\r\n";

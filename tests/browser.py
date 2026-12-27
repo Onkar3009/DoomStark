@@ -9,7 +9,7 @@ with sync_playwright() as engine:
     page.get_by_label('Operator key').fill(os.environ['PULSE_KEY'])
     page.get_by_role('button',name='Sign in').click()
     expect(page.get_by_text('Service overview')).to_be_visible()
-    expect(page.get_by_role('row').filter(has_text='PulseOps health')).to_contain_text('Operational',timeout=20000)
+    expect(page.get_by_role('row').filter(has_text='Kestrelume health')).to_contain_text('Operational',timeout=20000)
     page.get_by_role('button',name='Checkout API').click()
     page.get_by_text('Simulate outage').click()
     expect(page.get_by_text('Down',exact=True)).to_be_visible(timeout=18000)

@@ -1,5 +1,5 @@
 import secrets, os, pathlib, tempfile, subprocess, socket, time, urllib.request
-jar=pathlib.Path('PulseOps.jar').resolve()
+jar=pathlib.Path('Kestrelume.jar').resolve()
 with tempfile.TemporaryDirectory() as root:
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0))

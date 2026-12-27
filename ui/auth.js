@@ -31,7 +31,7 @@ window.addEventListener('pageshow',event=>{
     output.textContent='Sign-in interrupted. Please try again.'
   }
 })
-const storageKey = 'pulseops.pending'
+const storageKey = 'kestrelume.pending'
 let sentTo = ''
 
 function update() {

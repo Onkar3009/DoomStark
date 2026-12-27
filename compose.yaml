@@ -1,5 +1,5 @@
 services:
-  pulseops:
+  kestrelume:
     build: .
     restart: unless-stopped
     ports:

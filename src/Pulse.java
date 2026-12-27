@@ -376,7 +376,7 @@ public class Pulse {
             if(!raw.startsWith(prefix+"/")){send(x,404,"{}");return;}
             String path=raw.substring(prefix.length());
             if(path.equals("/")&&prefix.isEmpty()&&portalEnabled())
-                h.set("PulseOps-Monitor","/health, /status");
+                h.set("Kestrelume-Monitor","/health, /status");
             if(Set.of("/","/status","/app.js","/style.css","/icon.svg","/manifest.webmanifest").contains(path)){
                 String f=path.contains(".")?path.substring(1):"index.html";
                 h.set("Content-Type",Map.of("html","text/html","js","text/javascript","css","text/css","svg","image/svg+xml","webmanifest","application/manifest+json").get(f.split("\\.")[1])+"; charset=utf-8");
@@ -458,7 +458,7 @@ public class Pulse {
         primary.install(server,root);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());server.start();
         String address="http://"+host+":"+server.getAddress().getPort()+"/";
-        System.out.println("PulseOps listening at "+address);
+        System.out.println("Kestrelume listening at "+address);
         if(Arrays.asList(args).contains("--open")&&host.equals("127.0.0.1")&&java.awt.Desktop.isDesktopSupported()){
             try{java.awt.Desktop.getDesktop().browse(URI.create(address));}
             catch(Exception ex){System.out.println("Open the address above in a browser.");}
@@ -490,10 +490,10 @@ public class Pulse {
             }
         }
         demo=!managed()&&Boolean.parseBoolean(System.getenv().getOrDefault("DEMO",String.valueOf(host.equals("127.0.0.1"))));
-        if(demo)targets.put("PulseOps self","http://127.0.0.1:"+System.getenv().getOrDefault("PORT","8091")+"/health");
+        if(demo)targets.put("Kestrelume self","http://127.0.0.1:"+System.getenv().getOrDefault("PORT","8091")+"/health");
         if(!restore()){
             if(demo){
-                create("PulseOps health","PulseOps self",10,1000,"");
+                create("Kestrelume health","Kestrelume self",10,1000,"");
                 create("Primary database","demo:db",3,500,"");
                 String root=list("ids").getFirst();
                 create("Checkout API","demo:checkout",3,500,root);
@@ -501,6 +501,12 @@ public class Pulse {
                 create("Web storefront","demo:web",3,500,list("ids").get(1));
             }
             save();
+        }
+        if(demo)for(String id:list("ids")){
+            if(get(id+"target").equals("PulseOps self")){
+                set(id+"target","Kestrelume self");
+                if(get(id).equals("PulseOps health"))set(id,"Kestrelume health");
+            }
         }
         beforeServing();
         server.createContext(prefix+"/",this::handle);

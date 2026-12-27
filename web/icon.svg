@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#8061ee"/><path d="M5 21H13L18 9L23 31L27 21H35" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kestrelume">
+  <rect width="64" height="64" rx="17" fill="#261e59"/>
+  <path fill="#a897ff" d="M6 12 38 23 26 34Z"/>
+  <path fill="#8066ff" d="m9 26 22 8-14 18 2-15Z"/>
+  <path fill="#f6f4ff" d="M15 55 37 21 46 18 58 27 46 27 40 36Z"/>
+  <path fill="#261e59" d="m39 24 8-2-4 5Z"/>
+  <path fill="#51edc4" d="m34 44 9-7 11 13-14-6-14 10Z"/>
+</svg>

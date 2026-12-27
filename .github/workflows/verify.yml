@@ -1,4 +1,4 @@
-name: Verify PulseOps
+name: Verify Kestrelume
 on: [push, pull_request]
 permissions:
   contents: read
@@ -13,13 +13,13 @@ jobs:
           java-version: '21'
       - run: |
           javac -d out src/Pulse.java tests/DetectorTest.java
-          jar --create --file PulseOps.jar --main-class Pulse -C out Pulse.class web
+          jar --create --file Kestrelume.jar --main-class Pulse -C out Pulse.class web
           python3 tests/package.py
           java -cp out DetectorTest
           node tests/render.cjs
           python3 tests/smoke.py
           python3 tests/operations.py
-          docker build -t pulseops .
+          docker build -t kestrelume .
       - run: |
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
@@ -31,10 +31,10 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PulseOps-Java21
+          name: Kestrelume-Java21
           path: |
-            PulseOps.jar
-            Start-PulseOps.cmd
+            Kestrelume.jar
+            Start-Kestrelume.cmd
             README.md
   server:
     runs-on: ubuntu-latest

@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile,shutil,os,subprocess,secrets,zipfile,socket,time,urllib.request,json
 
 urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
-jar=Path('PulseOps.jar').resolve()
+jar=Path('Kestrelume.jar').resolve()
 edge=Path(os.environ.get('ProgramFiles(x86)',''))/'Microsoft/Edge/Application/msedge.exe'
 assert edge.is_file()
 Path('out').mkdir(exist_ok=True)

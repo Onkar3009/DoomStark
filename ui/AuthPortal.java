@@ -113,7 +113,7 @@ public class AuthPortal extends Portal {
         for(var row:neon(cookie,"/organization/list",null).getAsJsonArray()){
             if(key.equals(row.getAsJsonObject().get("slug").getAsString()))org=row.getAsJsonObject().get("id").getAsString();
         }
-        if(org==null)org=neon(cookie,"/organization/create",Map.of("name","PulseOps "+slug,"slug",key))
+        if(org==null)org=neon(cookie,"/organization/create",Map.of("name","Kestrelume "+slug,"slug",key))
             .getAsJsonObject().get("id").getAsString();
         return neon(cookie,"/organization/invite-member",Map.of("organizationId",org,"email",email,
             "role","member","resend",true)).getAsJsonObject().get("id").getAsString();
