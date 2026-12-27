@@ -1,4 +1,4 @@
-name: Verify Kestrelume
+name: Verify DoomStark
 on: [push, pull_request]
 permissions:
   contents: read
@@ -13,13 +13,13 @@ jobs:
           java-version: '21'
       - run: |
           javac -d out src/Pulse.java tests/DetectorTest.java
-          jar --create --file Kestrelume.jar --main-class Pulse -C out Pulse.class web
+          jar --create --file DoomStark.jar --main-class Pulse -C out Pulse.class web
           python3 tests/package.py
           java -cp out DetectorTest
           node tests/render.cjs
           python3 tests/smoke.py
           python3 tests/operations.py
-          docker build -t kestrelume .
+          docker build -t doomstark .
       - run: |
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
@@ -31,10 +31,10 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Kestrelume-Java21
+          name: DoomStark-Java21
           path: |
-            Kestrelume.jar
-            Start-Kestrelume.cmd
+            DoomStark.jar
+            Start-DoomStark.cmd
             README.md
   server:
     runs-on: ubuntu-latest
@@ -53,9 +53,9 @@ jobs:
           stack up -d --build
           curl --fail --retry 25 --retry-delay 3 --retry-all-errors http://127.0.0.1:8091/health
           python3 tests/browser.py
-          stack exec -T postgres psql -U pulseops -Atc "SELECT count(*) FROM pulse_state" | grep -x 1
+          stack exec -T postgres psql -U doomstark -Atc "SELECT count(*) FROM pulse_state" | grep -x 1
           curl -fsS http://127.0.0.1:8091/public >/dev/null
           stack exec -T redis redis-cli --scan --pattern 'pulse:public:*' | grep pulse
-          stack exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic pulseops.incidents --from-beginning --timeout-ms 30000 --max-messages 2 | grep resolved
+          stack exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic doomstark.incidents --from-beginning --timeout-ms 30000 --max-messages 2 | grep resolved
           stack restart server
           curl --fail --retry 25 --retry-delay 3 --retry-all-errors http://127.0.0.1:8091/public | grep 'Checkout API'

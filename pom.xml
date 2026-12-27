@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>3.5.7</version><relativePath/></parent>
-  <groupId>io.github.onkar3009</groupId><artifactId>kestrelume</artifactId><version>1.0.0</version>
+  <groupId>io.github.onkar3009</groupId><artifactId>doomstark</artifactId><version>1.0.0</version>
   <properties><java.version>21</java.version></properties>
   <dependencies>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>
@@ -11,7 +11,7 @@
   </dependencies>
   <build>
     <sourceDirectory>src</sourceDirectory>
-    <finalName>kestrelume-server</finalName>
+    <finalName>doomstark-server</finalName>
     <resources><resource><directory>web</directory><targetPath>web</targetPath></resource></resources>
     <plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
       <configuration><mainClass>Server</mainClass></configuration>

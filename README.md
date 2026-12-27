@@ -1,20 +1,20 @@
-# <img src="web/icon.svg" width="44" alt=""> Kestrelume
+# <img src="web/icon.svg" width="44" alt=""> DoomStark
 
-[Open Kestrelume](https://pulseops-gpxv.onrender.com/account) · [Sign in](https://pulseops-gpxv.onrender.com/account?action=login)
+[Open DoomStark](https://doomstark.onrender.com/account) · [Sign in](https://doomstark.onrender.com/account?action=login)
 
 Paste a public HTTPS homepage to monitor linked pages, images, stylesheets, DNS, TLS and homepage text changes. Free hosting can sleep between visits.
 
-[![Verify Kestrelume](https://github.com/Onkar3009/Kestrelume/actions/workflows/verify.yml/badge.svg)](https://github.com/Onkar3009/Kestrelume/actions/workflows/verify.yml)
+[![Verify DoomStark](https://github.com/Onkar3009/DoomStark/actions/workflows/verify.yml/badge.svg)](https://github.com/Onkar3009/DoomStark/actions/workflows/verify.yml)
 
-Kestrelume checks HTTP services, flags latency shifts and follows incidents from the first failed check through recovery. Run the Java 21 application locally, or use the Docker Compose server build with PostgreSQL, Kafka, Redis and a React overview.
+DoomStark checks HTTP services, flags latency shifts and follows incidents from the first failed check through recovery. Run the Java 21 application locally, or use the Docker Compose server build with PostgreSQL, Kafka, Redis and a React overview.
 
-**Try the Windows demo.** Download the Kestrelume-Java21 artifact from a successful [Actions run](https://github.com/Onkar3009/Kestrelume/actions/workflows/verify.yml), extract it and open Start-Kestrelume.cmd. A GitHub login is required to download Actions artifacts. Source checkouts can also use the launcher with JDK 21 installed.
+**Try the Windows demo.** Download the DoomStark-Java21 artifact from a successful [Actions run](https://github.com/Onkar3009/DoomStark/actions/workflows/verify.yml), extract it and open Start-DoomStark.cmd. A GitHub login is required to download Actions artifacts. Source checkouts can also use the launcher with JDK 21 installed.
 
 The portable edition uses local files. The container edition uses a single application replica. Both are intended for demonstrations and staging.
 
 ## Start on Windows
 
-Extract Kestrelume.zip. Double-click Start-Kestrelume.cmd with Java 21 installed. The release includes Kestrelume.jar with embedded assets. Run java -jar Kestrelume.jar for terminal-only startup. Source checkouts require JDK 21. Leave the terminal open. Copy the generated local key into the operator login. If the browser opens before startup finishes, refresh it.
+Extract DoomStark.zip. Double-click Start-DoomStark.cmd with Java 21 installed. The release includes DoomStark.jar with embedded assets. Run java -jar DoomStark.jar for terminal-only startup. Source checkouts require JDK 21. Leave the terminal open. Copy the generated local key into the operator login. If the browser opens before startup finishes, refresh it.
 
 Alternatively, from the project directory run
 
@@ -27,7 +27,7 @@ Open http://127.0.0.1:8091/ and http://127.0.0.1:8091/status. The default local 
 
 ## Real monitoring
 
-Create data/targets.properties on the server. Each line maps a simple alias to a service you control. Example for a local test against Kestrelume itself
+Create data/targets.properties on the server. Each line maps a simple alias to a service you control. Example for a local test against DoomStark itself
 
 ```properties
 Self=http://127.0.0.1:8091/health
@@ -77,11 +77,11 @@ The following optional environment variables take a workspace suffix for additio
 
 - WEBHOOK_URL receives JSON POSTs for opened, escalated and resolved incidents. Use a trusted private HTTPS receiver. Deduplicate on eventId. Delivery is asynchronous with a persisted queue of up to 500 jobs, five attempts and exponential backoff. Operations lists exhausted jobs for manual retry. Delivery order is not guaranteed.
 - ESCALATE_SECONDS defaults to 300. An open unacknowledged incident triggers escalation once. Acknowledgement does not resolve an outage.
-- MINIVEC_URL points at a trusted MiniVec REST root without trailing slash. Kestrelume uses a collection per workspace and 24-dimensional cosine vectors derived from service and error category. The indexer retries after a minute on failure. Local matching remains available. The contract test uses a stub and does not validate a live MiniVec server. Feature hashing can collide. Similarity does not establish causation.
+- MINIVEC_URL points at a trusted MiniVec REST root without trailing slash. DoomStark uses a collection per workspace and 24-dimensional cosine vectors derived from service and error category. The indexer retries after a minute on failure. Local matching remains available. The contract test uses a stub and does not validate a live MiniVec server. Feature hashing can collide. Similarity does not establish causation.
 
 ## Detection and evaluation
 
-In addition to HTTP checks, fixed budgets and the rolling baseline, Kestrelume fits 48 randomized isolation trees to up to 64 previous passing latencies after 16 observations. An anomaly requires a score of at least 0.55 and latency above both 100 ms and 1.5 times the recent mean. A maintenance window suppresses checks for up to 24 hours.
+In addition to HTTP checks, fixed budgets and the rolling baseline, DoomStark fits 48 randomized isolation trees to up to 64 previous passing latencies after 16 observations. An anomaly requires a score of at least 0.55 and latency above both 100 ms and 1.5 times the recent mean. A maintenance window suppresses checks for up to 24 hours.
 
 The synthetic detector test uses seed 1701. It draws 64 training latencies from 100-160 ms per trial, 500 normal samples from 95-180 ms and 500 shifted samples from 180-360 ms. The isolation rule detected 455 shifted samples with 45 misses and no false positives. The 2.5x rule flagged 100 samples. These results describe an artificial workload with separated ranges and cannot predict real-world accuracy. The test covers single observations, not the two-check incident policy.
 
@@ -91,7 +91,7 @@ Run from the source directory. Updating the JAR also updates the Windows launche
 
 ```powershell
 javac -encoding UTF-8 -d out src/Pulse.java tests/DetectorTest.java
-jar --create --file Kestrelume.jar --main-class Pulse -C out Pulse.class web
+jar --create --file DoomStark.jar --main-class Pulse -C out Pulse.class web
 java -cp out DetectorTest
 node tests/render.cjs
 python tests/package.py
@@ -103,7 +103,7 @@ The Windows Edge journey uses python tests/edge.py and a disposable extracted co
 
 ## Server edition
 
-Dockerfile.server compiles the React service overview and combines it with the existing JavaScript detail, incident, activity, publication and operations views. Spring Boot starts the same JDK HTTP handler and monitor scheduler. PostgreSQL stores one serialized snapshot per workspace and an incident outbox. The relay publishes incident transitions to pulseops.incidents with at-least-once delivery. Redis caches public summaries for two seconds. Only one server replica is supported. Kafka is a single local broker without replication or TLS. These services should stay on an isolated network.
+Dockerfile.server compiles the React service overview and combines it with the existing JavaScript detail, incident, activity, publication and operations views. Spring Boot starts the same JDK HTTP handler and monitor scheduler. PostgreSQL stores one serialized snapshot per workspace and an incident outbox. The relay publishes incident transitions to doomstark.incidents with at-least-once delivery. Redis caches public summaries for two seconds. Only one server replica is supported. Kafka is a single local broker without replication or TLS. These services should stay on an isolated network.
 
 For a disposable local stack with Docker Compose and network access, use a fresh directory extracted from the release and run in PowerShell. The following variables exist for the current shell. Preserve the database password in a secure secret store for any persistent installation. Avoid regenerating it on a restart.
 

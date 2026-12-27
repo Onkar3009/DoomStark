@@ -22,7 +22,7 @@ public class AuthPortal extends Portal {
     }
     boolean hostedAuth(){return PortalStore.enabled()&&System.getenv("RENDER")!=null;}
     String authOrigin(){return ORIGIN;}
-    private static final String SITE="https://pulseops-gpxv.onrender.com";
+    private static final String SITE=System.getenv().getOrDefault("RENDER_EXTERNAL_URL","https://doomstark.onrender.com");
     private static final Set<String> ROUTES=Set.of("/get-session","/sign-in/social",
         "/email-otp/send-verification-otp","/sign-in/email-otp","/sign-out","/token",
         "/cross-domain/transfer","/cross-domain/verify","/one-time-token/verify");
@@ -113,7 +113,7 @@ public class AuthPortal extends Portal {
         for(var row:neon(cookie,"/organization/list",null).getAsJsonArray()){
             if(key.equals(row.getAsJsonObject().get("slug").getAsString()))org=row.getAsJsonObject().get("id").getAsString();
         }
-        if(org==null)org=neon(cookie,"/organization/create",Map.of("name","Kestrelume "+slug,"slug",key))
+        if(org==null)org=neon(cookie,"/organization/create",Map.of("name","DoomStark "+slug,"slug",key))
             .getAsJsonObject().get("id").getAsString();
         return neon(cookie,"/organization/invite-member",Map.of("organizationId",org,"email",email,
             "role","member","resend",true)).getAsJsonObject().get("id").getAsString();

@@ -47,7 +47,7 @@ class Store {
         var rows=sql.queryForList("SELECT seq,event_id,payload FROM pulse_outbox ORDER BY seq LIMIT 50");
         for(var row:rows){
             try{
-                kafka.send("pulseops.incidents",row.get("event_id"),row.get("payload")).get(8,TimeUnit.SECONDS);
+                kafka.send("doomstark.incidents",row.get("event_id"),row.get("payload")).get(8,TimeUnit.SECONDS);
                 sql.update("DELETE FROM pulse_outbox WHERE seq=?",row.get("seq"));
             }catch(Exception ex){
                 System.err.println("Incident delivery deferred: "+ex.getClass().getSimpleName());

@@ -22,7 +22,7 @@ public class PortalFixture extends Portal {
                 new java.io.ByteArrayInputStream(html.getBytes()),Long.MAX_VALUE);
         }
         return new Observation(200,now()+8640000000L,published(
-            "PulseOps-Monitor: /health, /health, //example.org, /../private, /foo?x, /checkout/status\r\n"));
+            "DoomStark-Monitor: /health, /health, //example.org, /../private, /foo?x, /checkout/status\r\n"));
     }
     public static void main(String[] args)throws Exception{
         for(String ip:List.of("127.0.0.1","10.0.0.1","169.254.169.254","100.64.0.1","::1","192.168.1.1")){
@@ -30,7 +30,7 @@ public class PortalFixture extends Portal {
         }
         if(!published("Link: </status>; rel=\"status\"\r\nLink: <//outside>; rel=status").equals(List.of("/status")))
             throw new AssertionError("status link");
-        if(published("Kestrelume-Monitor: /a,/b,/c,/d,/e").size()!=4)throw new AssertionError("cap");
+        if(published("DoomStark-Monitor: /a,/b,/c,/d,/e").size()!=4)throw new AssertionError("cap");
         var page=java.net.URI.create("https://owned.example/");
         var html="<html><body><a href='https://owned.example/pricing'>Plan</a><img src='logo.svg'></body></html>";
         var chunks=Integer.toHexString(html.length())+"\r\n"+html+"\r\n0\r\n\r\n";

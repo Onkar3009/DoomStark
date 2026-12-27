@@ -1,5 +1,5 @@
 services:
-  kestrelume:
+  doomstark:
     build: .
     restart: unless-stopped
     ports:

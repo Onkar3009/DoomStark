@@ -274,15 +274,20 @@ public class Portal extends Pulse {
         if(!managed())return;
         hook=null;
         mini=null;
+        if(!get("proof").isEmpty()&&!get("proof").startsWith("doomstark=")){
+            set("previousProof",get("proof"));
+            set("proof","doomstark="+get("proof").substring(get("proof").indexOf('=')+1));
+            save();
+        }
         if(get("proof").isEmpty()){
-            set("proof","kestrelume="+UUID.randomUUID());
+            set("proof","doomstark="+UUID.randomUUID());
             save();
         }
         for(String id:list("ids")){
             String target=get(id+"target");
-            if(target.equals("https://github.com/Onkar3009/PulseOps")){
+            if(target.equals("https://github.com/Onkar3009/PulseOps")||target.equals("https://github.com/Onkar3009/Kestrelume")){
                 target=EXAMPLE;set(id+"target",target);
-                if(get(id).equals("PulseOps repository"))set(id,"Kestrelume repository");
+                if(Set.of("PulseOps repository","Kestrelume repository").contains(get(id)))set(id,"DoomStark repository");
             }
             targets.put(target,target);
             if(!get(id+"source").isEmpty())set(id,serviceName(endpoint(target)));
@@ -295,7 +300,7 @@ public class Portal extends Pulse {
             throw new IllegalArgumentException();
         return uri;
     }
-    static final String EXAMPLE="https://github.com/Onkar3009/Kestrelume";
+    static final String EXAMPLE="https://github.com/Onkar3009/DoomStark";
     boolean verified(String host)throws Exception{
         var env=new Hashtable<String,String>();
         env.put("java.naming.factory.initial","com.sun.jndi.dns.DnsContextFactory");
@@ -303,9 +308,15 @@ public class Portal extends Pulse {
         env.put("com.sun.jndi.dns.timeout.retries","1");
         var dns=new InitialDirContext(env);
         try{
-            var records=dns.getAttributes((get("proof").startsWith("pulseops=")?"_pulseops.":"_kestrelume.")+host,new String[]{"TXT"}).get("TXT");
-            if(records!=null)for(int i=0;i<records.size();i++){
-                if(records.get(i).toString().replace("\"","").equals(get("proof")))return true;
+            for(String proof:List.of(get("proof"),get("previousProof"))){
+                if(!proof.matches("(doomstark|kestrelume|pulseops)=[a-f0-9-]+"))continue;
+                String prefix=proof.substring(0,proof.indexOf('='));
+                try{
+                    var records=dns.getAttributes("_"+prefix+"."+host,new String[]{"TXT"}).get("TXT");
+                    if(records!=null)for(int i=0;i<records.size();i++){
+                        if(records.get(i).toString().replace("\"","").equals(proof))return true;
+                    }
+                }catch(javax.naming.NameNotFoundException absent){ /* Older installations may use the previous record. */ }
             }
             return false;
         }finally{dns.close();}
@@ -494,10 +505,10 @@ public class Portal extends Pulse {
                     "(?i)<(/[a-z0-9_/-]{1,95})>\\s*;\\s*rel\\s*=\\s*(?:\"status\"|status)")
                     .matcher(line.substring(5).strip());
                 if(!status.matches())continue;
-                line="Kestrelume-Monitor:"+status.group(1);
+                line="DoomStark-Monitor:"+status.group(1);
             }
             String field=line.substring(0,line.indexOf(':')+1);
-            if(!field.equalsIgnoreCase("Kestrelume-Monitor:")&&!field.equalsIgnoreCase("PulseOps-Monitor:"))continue;
+            if(!field.equalsIgnoreCase("DoomStark-Monitor:")&&!field.equalsIgnoreCase("Kestrelume-Monitor:")&&!field.equalsIgnoreCase("PulseOps-Monitor:"))continue;
             for(String part:line.substring(field.length()).split(",")){
                 String path=part.strip();
                 if(path.length()<=96&&path.matches("/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*"))
@@ -598,7 +609,7 @@ public class Portal extends Pulse {
                 params.setEndpointIdentificationAlgorithm("HTTPS");
                 tls.setSSLParameters(params);
                 tls.startHandshake();
-                tls.getOutputStream().write(("GET "+uri.getRawPath()+" HTTP/1.1\r\nUser-Agent: Kestrelume/3.0 (public uptime check)\r\nAccept-Encoding: identity\r\nHost: "+host+"\r\nConnection: close\r\n\r\n").getBytes(UTF_8));
+                tls.getOutputStream().write(("GET "+uri.getRawPath()+" HTTP/1.1\r\nUser-Agent: DoomStark/3.0 (public uptime check)\r\nAccept-Encoding: identity\r\nHost: "+host+"\r\nConnection: close\r\n\r\n").getBytes(UTF_8));
                 long expiry=((java.security.cert.X509Certificate)tls.getSession().getPeerCertificates()[0]).getNotAfter().getTime();
                 var input=new BufferedInputStream(tls.getInputStream());
                 StringBuilder headers=new StringBuilder();
